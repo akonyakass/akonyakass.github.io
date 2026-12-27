@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aiganym Kassymbayeva</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aiganym Kassymbayeva, Computer Science student at Nazarbayev University working on AI for mammography report generation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Caveat:wght@500;600&family=Nunito+Sans:wght@400;600&family=Roboto:wght@300;400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1b2733;--soft:#54616d;--line:#dde3e9;--navy:#1d4a6b;--rule:#b9c8d4;--tint:#f3f6f8;--gap:20px;--serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;text-wrap:balance}
+h2{font-size:42px}
+h3{font-size:30px}
+a{color:var(--navy);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+img,video{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(24px,4vw)}
+section{padding-block:clamp(40px,5.2vw,72px)}
+section>h2{margin-bottom:clamp(24px,3vw,40px)}
+.soft{color:var(--soft)}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+header a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header a:hover{color:var(--navy);text-decoration:underline}
+.home{font-family:var(--serif);font-weight:600;font-size:21px}
+header nav{display:flex;gap:clamp(16px,3vw,32px)}
+
+/* Introduction */
+.top{background:var(--tint)}
+#intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(32px,4vw,56px)}
+#intro h1{font-size:clamp(34px,3.4vw,44px)}
+/* greeting: same type, colour and tilt as the first draft */
+#intro .hello{font-family:Caveat,cursive;font-size:44px;line-height:1.6;color:#b5562b;display:inline-block;transform:rotate(-4deg);margin:0 0 4px}
+#intro .hello+h1{margin-top:0}
+#intro .field-line{color:var(--navy);font-weight:600;margin:6px 0 20px}
+#intro .text p{max-width:42em}
+#intro .text p+p{margin-top:12px}
+#intro img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* Projects */
+.project{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px clamp(28px,4.5vw,64px);align-items:start;padding-block:clamp(32px,4vw,52px);border-top:1px solid var(--line)}
+.project:last-child{padding-bottom:0}
+.role{color:var(--soft);margin-top:8px;font-size:16px}
+.project .desc{margin-top:16px}
+.project .links{margin-top:8px}
+figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:var(--soft)}
+details{margin-top:12px}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"\2212"}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+details p{font-size:16px;line-height:1.55;color:var(--soft)}
+details p+p{margin-top:10px}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit}
+.zoom img{width:100%}
+.diagram{border:1px solid var(--line);border-radius:6px}
+/* EmbJoy preview, restored from the first version of this site */
+.stagebox{background:var(--tint);padding:clamp(20px,3.5vw,40px) 0;border-radius:6px}
+.phones{font-family:Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6}
+.phones { display: flex; gap: 16px; justify-content: center; }
+.phone { width: 250px; height: 520px; border-radius: 34px; background: #1f1a17; padding: 10px; box-shadow: 0 18px 40px rgba(40,25,15,.28); flex: 0 0 auto; }
+.phones .screen { width: 100%; height: 100%; border-radius: 26px; overflow-y: auto; overflow-x: hidden; position: relative; font-size: 12px; color: #2c3e50; scrollbar-width: none; }
+.phones .screen::-webkit-scrollbar { display: none; }
+.phones .app-home { background: linear-gradient(180deg, #d9f1ef 0%, #f6fbfb 45%, #ffffff 100%); display: flex; flex-direction: column; overflow: hidden; }
+.phones .home-top { display: flex; justify-content: space-between; align-items: center; padding: 26px 18px 6px; }
+.phones .hi { font-weight: 700; font-size: 14px; color: #3d4a5c; }
+.phones .hi-sub { font-size: 10px; color: #7d8c99; }
+.phones .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; padding: 8px 12px; font-size: 10px; color: #7d8c99; }
+.phones .week b { font-weight: 500; color: #4aa7a8; padding: 6px 0; border-radius: 50%; font-size: 12px; }
+.phones .week b.today { background: #fff; box-shadow: 0 4px 10px rgba(74,167,168,.3); color: #2c7a7b; }
+.phones .bloom { margin: 14px auto 0; width: 180px; height: 210px; border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%; background: linear-gradient(170deg, #8fd3cf, #5fb3b3 60%, #55a7b0); box-shadow: 0 16px 36px rgba(95,179,179,.45), inset 0 -10px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+.phones .bloom svg { margin-bottom: 4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+.phones .weeks { font-size: 19px; font-weight: 700; }
+.phones .left { font-size: 11px; opacity: .85; }
+.phones .journal-btn { display: block; width: calc(100% - 36px); margin: 18px 18px 0; padding: 13px; border: 0; border-radius: 14px; background: linear-gradient(90deg, #5fb3b3, #4aa7a8); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 8px 18px rgba(74,167,168,.35); }
+.phones .tabs { margin-top: auto; padding: 12px 0 16px; display: flex; justify-content: space-around; padding-left: 30px; padding-right: 30px; }
+.phones .tabs i { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #9fb7bd; }
+.phones .tabs i.on { border-color: #4aa7a8; background: rgba(74,167,168,.15); }
+.phones .app-check { background: linear-gradient(180deg, #eef7f7, #f7f9fb 40%); padding: 22px 12px 26px; }
+.phones .check-head { padding: 6px 4px 10px; }
+.phones .ck-title { font-size: 16px; font-weight: 700; color: #2c3e50; }
+.phones .ck-date { font-size: 10px; color: #7d8c99; }
+.phones .card { background: #fff; border-radius: 16px; padding: 12px; margin-bottom: 10px; box-shadow: 0 6px 16px rgba(60,80,90,.07); }
+.phones .q { font-size: 12px; font-weight: 500; color: #3d4a5c; margin-bottom: 8px; }
+.phones .moods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; font-size: 10px; color: #5b6b7a; }
+.phones .moods span { background: #f4f8f8; border-radius: 12px; padding: 6px 0; }
+.phones .moods em { display: block; font-style: normal; font-size: 18px; }
+.phones .scale { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; }
+.phones .scale b { font-weight: 500; text-align: center; font-size: 10px; background: #eef3f4; border-radius: 6px; padding: 6px 0; color: #5b6b7a; }
+.phones .scale b.on { background: linear-gradient(135deg, #5fb3b3, #4aa7a8); color: #fff; box-shadow: 0 4px 8px rgba(74,167,168,.35); }
+.phones .kicks { padding: 12px; }
+.phones .kick-count { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.phones .ring { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #e6f6f5, #cdeeed); display: grid; place-items: center; font-size: 22px; box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px #bfe6e4; }
+.phones .k-label { font-size: 12px; color: #5b6b7a; }
+.phones .k-num { font-size: 22px; font-weight: 700; color: #4aa7a8; }
+.phones .kicks table { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 9px; text-align: center; }
+.phones .kicks th { font-weight: 500; color: #7d8c99; padding: 4px 0; }
+.phones .kicks td { background: #f4f8f8; border-radius: 6px; padding: 5px 0; color: #2c7a7b; font-weight: 500; }
+.phones .field { height: 26px; border-radius: 13px; background: #f1f4f6; border: 1px solid #e3e9ec; }
+.phones .yn { display: flex; gap: 8px; }
+.phones .yn span { flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; background: #f1f4f6; font-size: 11px; color: #5b6b7a; }
+.phones .yn span.sel { background: #4aa7a8; color: #fff; }
+.phone:nth-child(2) { margin-top: 36px; }
+video{width:100%;aspect-ratio:4/3;background:#f6f6f4;border:1px solid var(--line)}
+.dots{display:block;width:100%;height:auto;color:var(--navy)}
+
+/* Food recognition story */
+.story{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.steps,.steps .app{grid-column:1/-1}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:24px clamp(20px,2.6vw,36px);counter-reset:s}
+.steps li{counter-increment:s}
+.steps .big{grid-row:span 2}
+.steps .big img{aspect-ratio:4/3;object-fit:cover}
+.steps img{border-radius:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair img{aspect-ratio:1.18;object-fit:cover}
+h4{margin:12px 0 0;font-size:17px;font-weight:600;line-height:1.4}
+h4::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:var(--rule);font-size:14px}
+.steps p{font-size:15px;line-height:1.5;color:var(--soft);margin-top:4px}
+.app{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:24px clamp(20px,2.6vw,36px);align-items:start;margin-top:12px}
+.app h4{margin-top:0}
+.app p+p{margin-top:10px}
+.app video{border-radius:6px}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,4.5vw,64px);align-items:start}
+.about .text p+p{margin-top:14px}
+#about h3{font-size:26px}
+.jobs{list-style:none;margin-top:4px}
+.jobs li{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:2px 22px;align-items:start;padding-block:12px;border-bottom:1px solid var(--line)}
+.jobs li:last-child{border-bottom:0}
+.logo{align-self:center;width:116px;height:60px;padding:10px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#fff;border:1px solid var(--line);border-radius:6px}
+.logo img{width:100%;height:100%;object-fit:contain;object-position:center}
+.jobs b,.facts b{font-weight:600;display:block;line-height:1.45}
+.jobs span,.facts span{display:block;color:var(--soft);font-size:16px;line-height:1.45}
+.jobs time{color:var(--soft);font-size:15px;line-height:1.65;white-space:nowrap}
+.block{margin-top:28px}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin-top:12px}
+.facts li{border-top:2px solid var(--rule);padding-top:12px}
+.edu b{font-family:var(--serif);font-variant-numeric:lining-nums;font-size:28px;line-height:1.2;margin-bottom:2px}
+
+/* Community */
+.lead{max-width:42em;margin-bottom:32px}
+.row{display:flex;gap:var(--gap);align-items:flex-start}
+.row+.row,.more .row{margin-top:32px}
+.row figure{flex:calc(var(--r)) 1 0}
+.row img{border-radius:6px;width:100%;aspect-ratio:calc(var(--r));object-fit:cover;object-position:var(--p,50% 50%)}
+.more[hidden]{display:none}
+.btn{transition:background .2s;margin-top:32px;font-family:inherit;font-size:16px;font-weight:500;line-height:1;min-height:44px;padding:0 20px;border:1px solid var(--navy);border-radius:22px;background:none;color:var(--navy);cursor:pointer}
+.btn:hover{background:var(--tint)}
+.notes{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(28px,4.5vw,64px)}
+
+/* Publications */
+.pubs{list-style:none}
+.pubs li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px clamp(28px,4.5vw,64px);padding-block:24px;border-top:1px solid var(--line)}
+.pubs p+p{margin-top:8px}
+.pubs b{font-weight:600}
+
+#contact{background:var(--tint);padding-block:clamp(40px,5vw,64px)}
+#contact h2{margin-bottom:12px}
+#contact .links{margin-top:12px}
+
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.bar p{font-size:15px;line-height:1.4;color:var(--soft)}
+.bar .btn{margin:0;flex:none}
+.stage{flex:1;overflow:auto;display:flex;padding:20px}
+.stage img{margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+.stage.wide img{flex:none;max-height:none;width:max(100%,1100px);max-width:1900px}
+
+@media(max-width:900px){
+  #intro{grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:32px;align-items:start}
+  .project,.about,.pubs li,.app{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  h2{font-size:34px}h3{font-size:27px}
+  header .home{display:none}
+  nav{width:100%;justify-content:space-between}
+  #intro{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  #intro .text{display:contents}
+  #intro .text p+p{margin-top:0}
+  #intro .hello{justify-self:start;margin:0 0 -10px}
+  #intro .field-line{margin:-10px 0 4px}
+  #intro{gap:14px}
+  #intro .text>:nth-child(n+5){order:2}
+  #intro img{order:1;margin-block:8px}
+  .stagebox{padding:0}
+  .phones{justify-content:flex-start;overflow-x:auto;padding:20px 20px 48px;scroll-snap-type:x mandatory;scroll-padding:20px}
+  .phone{scroll-snap-align:start}
+  .phone:nth-child(2){margin-top:0}
+  .jobs li{grid-template-columns:92px minmax(0,1fr);gap:0 16px}
+  .logo{width:92px;height:54px;padding:8px;grid-row:span 2}
+  .jobs time{grid-column:2}
+  .facts,.notes{grid-template-columns:minmax(0,1fr)}
+  .gallery,.more:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .more{margin-top:24px}
+  .row{display:contents}
+  .row figure{grid-column:span 2}
+  .row figure.tall{grid-column:span 1}
+  .row figure.solo{grid-column:span 2}
+  .row figure.solo img{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){
+  #intro .text>*,#intro img{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+  #intro img{animation-delay:.12s}
+  #intro .text>.hello{animation:hello .8s ease-out both}
+  .zoom{overflow:hidden;border-radius:6px}
+  .zoom img{transition:transform .5s ease}
+  .zoom:hover img:not(.diagram){transform:scale(1.025)}
+}
+@keyframes hello{from{opacity:0}}
+@keyframes rise{from{opacity:.25;transform:translateY(12px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="home" href="#intro">Aiganym Kassymbayeva</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#life">Life</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="top"><section id="intro" class="wrap">
+  <div class="text">
+    <div class="hello">Hi, I'm Aiganym.</div>
+    <h1>Aiganym Kassymbayeva</h1>
+    <p class="field-line">Nazarbayev University · Computer Vision · Medical AI</p>
+    <p>I am a final-year Computer Science student at Nazarbayev University, graduating in 2027. My interests include computer vision, vision–language models, and their applications in healthcare.</p>
+    <p>At the Human–Computer Interaction Lab, I work with Professor Minho Lee on automated mammography report generation. My research involves preparing mammography datasets and developing models that connect image findings with clinical descriptions. Our work on BI-RADS-aware report generation was accepted for publication at IEEE DG 2026, where I gave an oral presentation.</p>
+    <p>Previously, I joined the Summer Research Program at ISSAI, where I collected images of Central Asian dishes and developed a food recognition system. I also interned in Data Science at EY, working on credit scoring using financial statements from Kazakhstani banks.</p>
+    <p>My interest in women’s healthcare began with EmbJoy, a pregnancy support app whose development I led. Beyond research, I served as President of the Google Developer Group at Nazarbayev University and mentored first-year students. I also attended the Machine Learning Winter School at MBZUAI in 2026.</p>
+    <p>Feel free to reach out at <a href="mailto:aiganymkass@gmail.com">aiganymkass@gmail.com</a>.</p>
+  </div>
+  <img src="assets/site/portrait.jpg" width="900" height="1200" alt="Portrait of Aiganym in a blue sweater at Nazarbayev University">
+</section></div>
+
+<section id="work" class="wrap">
+  <h2>Selected projects</h2>
+
+  <article class="project">
+    <div>
+      <h3>Mammography Report Generation</h3>
+      <p class="role">Research Assistant · HCI Lab, Nazarbayev University</p>
+      <p class="desc">I develop vision–language models that generate reports from mammography images. My work includes preparing the data and incorporating BI-RADS classification into report generation. I presented our paper at IEEE DG 2026, where it was accepted for publication.</p>
+      <details><summary>Method and results</summary>
+        <p>A separate ResNet-101 classifier predicts the BI-RADS category from the image. The model uses that prediction only at the point where the report states the category, so the rest of the text is unaffected.</p>
+        <p>On the public DMID dataset, BI-RADS accuracy rose from 45.6% to 48.6% compared with the R2Gen baseline, and BLEU-4 from 0.469 to 0.485. The dataset is small, and we did not test statistical significance.</p>
+      </details>
+    </div>
+    <figure>
+      <button class="zoom" data-wide data-cap="Model architecture, Figure 1 of the paper"><img class="diagram" src="assets/site/architecture.png" width="2440" height="1490" alt="Architecture diagram. A mammogram goes to a visual extractor and transformer encoder, which feed a report decoder. A second branch extracts a BI-RADS feature vector and fuses it with the decoder's hidden state before the output."></button>
+      <figcaption>Model architecture, from the paper. Select the diagram to enlarge it.</figcaption>
+    </figure>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>EmbJoy</h3>
+      <p class="role">Project Lead · Pregnancy Support App</p>
+      <p class="desc">I led the development of EmbJoy, a pregnancy support app, coordinating product development, working with healthcare experts, and gathering user feedback. Our team became finalists in Google’s ‘Build with AI’ hackathon.</p>
+      <div class="links"><a href="https://www.youtube.com/watch?v=Z4zFS8Xl01E" target="_blank" rel="noopener">Watch the video on YouTube</a></div>
+      <details><summary>Features and technology</summary>
+        <p>The app has a pregnancy journal, health and fetal movement tracking, and reminders for check-ups and medication.</p>
+        <p>We built it for Android with Kotlin and Jetpack Compose, with a FastAPI backend and Gemini for educational content.</p>
+      </details>
+    </div>
+    <figure>
+      <div class="stagebox"><div class="phones">
+        <div class="phone"><div class="screen app-home">
+          <div class="home-top">
+            <div><div class="hi">Welcome, Name</div><div class="hi-sub">Tuesday, 14 March</div></div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6b7a" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+          </div>
+          <div class="week">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            <b>11</b><b>12</b><b class="today">13</b><b>14</b><b>15</b><b>16</b><b>17</b>
+          </div>
+          <div class="bloom">
+            <svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true">
+              <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3c6cc"/></linearGradient></defs>
+              <path d="M60 100 C 20 70, 6 48, 6 30 C 6 14, 18 6, 32 6 C 44 6, 55 14, 60 24 C 65 14, 76 6, 88 6 C 102 6, 114 14, 114 30 C 114 48, 100 70, 60 100 Z" fill="url(#hg)" stroke="#f0b7bf" stroke-width="2"/>
+              <path d="M40 46 C 50 36, 58 56, 66 46 S 78 40, 80 50" fill="none" stroke="#c9505f" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="78" cy="36" r="9" fill="#d96a79"/>
+            </svg>
+            <div class="weeks">6 weeks 1 day</div>
+            <div class="left">237 days left</div>
+          </div>
+          <button class="journal-btn">Journal</button>
+          <nav class="tabs"><i class="on"></i><i></i><i></i><i></i></nav>
+        </div></div>
+
+        <div class="phone"><div class="screen app-check" tabindex="0" role="group" aria-label="EmbJoy daily check-up, scrollable">
+          <div class="check-head"><div class="ck-title">Daily check-up</div><div class="ck-date">14 March 2024</div></div>
+          <div class="card"><div class="q">How are you feeling today?</div>
+            <div class="moods">
+              <span><em>😊</em>Happy</span><span><em>😴</em>Tired</span><span><em>😰</em>Anxious</span><span><em>🤩</em>Excited</span><span><em>😢</em>Sad</span><span><em>😌</em>Calm</span>
+            </div></div>
+          <div class="card"><div class="q">Stress level today?</div>
+            <div class="scale"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b class="on">6</b><b>7</b><b>8</b><b>9</b></div></div>
+          <div class="card kicks">
+            <div class="kick-count"><div class="ring">👣</div><div><div class="k-label">Kicks</div><div class="k-num">9</div></div></div>
+            <table><tr><th>First</th><th>Second</th><th>Third</th><th>Last</th></tr><tr><td>15:49</td><td>17:00</td><td>21:00</td><td>23:30</td></tr></table>
+          </div>
+          <div class="card"><div class="q">How much do you weigh today?</div><div class="field"></div></div>
+          <div class="card"><div class="q">Today's blood sugar</div><div class="field"></div></div>
+          <div class="card"><div class="q">Today's blood pressure</div><div class="field"></div></div>
+          <div class="card"><div class="q">Any swelling in your legs today?</div><div class="yn"><span>Yes</span><span>No</span></div></div>
+          <div class="card"><div class="q">Any bleeding today?</div><div class="yn"><span class="sel">Yes</span><span>No</span></div></div>
+        </div></div>
+      </div></div>
+    </figure>
+  </article>
+
+  <article class="project story">
+    <div>
+      <h3>Central Asian Food Recognition</h3>
+      <p class="role">Research Intern · ISSAI</p>
+    </div>
+    <p>At ISSAI, I collected and prepared images of Central Asian dishes to build a dataset for food recognition. I then trained a YOLOv12-based model and integrated it into an application that identifies dishes and provides descriptions in Kazakh, Russian, and English.</p>
+    <ol class="steps">
+      <li class="big">
+        <button class="zoom" data-cap="Data collection at ISSAI"><img src="assets/site/food-collection.jpg" width="960" height="720" loading="lazy" alt="A plate of chak-chak on a tray, set on a stand in front of the camera at ISSAI"></button>
+        <h4>Data collection</h4>
+        <p>Our collection setup at ISSAI, here with chak-chak. Dishes were recorded from different angles with a colour and depth camera.</p>
+      </li>
+      <li>
+        <div class="pair">
+          <button class="zoom" data-cap="Colour image of a Caesar salad"><img src="assets/site/food-colour.jpg" width="540" height="540" loading="lazy" alt="Colour image of a Caesar salad on a tray"></button>
+          <button class="zoom" data-cap="Depth map of the same dish"><img src="assets/site/food-depth.png" width="540" height="540" loading="lazy" alt="Depth map of the same dish, with near surfaces in blue and far surfaces in red"></button>
+        </div>
+        <h4>Dataset preparation</h4>
+        <p>A colour image and the matching depth map from the dataset.</p>
+      </li>
+      <li>
+        <div class="pair">
+          <button class="zoom" data-cap="Prediction for bread"><img src="assets/site/food-pred-bread.jpg" width="293" height="292" loading="lazy" alt="Slices of bread with a red predicted box overlapping a green labelled box"></button>
+          <button class="zoom" data-cap="Prediction for apple"><img src="assets/site/food-pred-apple.jpg" width="293" height="292" loading="lazy" alt="Apples on a plate with a red predicted box overlapping a green labelled box"></button>
+        </div>
+        <h4>Model predictions</h4>
+        <p>Predicted boxes in red and labelled boxes in green.</p>
+      </li>
+      <li class="app">
+        <video controls muted playsinline preload="metadata" width="1080" height="810" poster="assets/site/food-poster.jpg" src="assets/site/food-demo.mp4" aria-label="Screen recording of the food recognition application"></video>
+        <div>
+          <h4>Application</h4>
+          <p>The application identifies a dish from a photo and describes it in English, Kazakh or Russian. It covers 239 dish classes and runs on FastAPI.</p>
+          <p>Training on our annotated images improved detection accuracy by 32%. The descriptions come from Oylan, ISSAI's language model, and reduced manual entry time by 35%.</p>
+        </div>
+      </li>
+    </ol>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Credit Scoring at EY</h3>
+      <p class="role">Data Science Intern · Financial Services Risk Management</p>
+      <p class="desc">I built a credit-scoring model using more than 10,000 financial statements from 10 Kazakhstani banks. I received the Best Intern recognition and a return offer.</p>
+      <details><summary>About the model</summary>
+        <p>The model predicts loan default. I analysed financial indicators and borrower risk patterns to find the variables linked to default.</p>
+      </details>
+    </div>
+    <figure>
+      <svg class="dots" viewBox="0 0 500 80" role="img" aria-label="A grid of 100 identical dots"><defs><pattern id="d" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="5" fill="currentColor"/></pattern></defs><rect width="500" height="80" fill="url(#d)"/></svg>
+      <figcaption>Each dot stands for 100 financial statements. This is an illustration and shows no client data or results.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section id="about" class="wrap">
+  <h2>About and experience</h2>
+  <div class="about">
+    <div class="text">
+      <p>I grew up in a small village in Kazakhstan before moving to Astana to study at Nazarbayev University. My interest in women's healthcare led me to EmbJoy and later to breast imaging research.</p>
+      <p>Alongside my studies, I've led our Google Developer Group chapter and mentored first-year students.</p>
+    </div>
+    <div>
+      <h3>Experience</h3>
+        <ul class="jobs">
+          <li><div class="logo"><img src="assets/site/logos/ey-transparent.png" alt="EY" loading="lazy"></div><div><b>EY</b><span>Data Science Intern, Almaty</span></div><time>Jun–Aug 2026</time></li>
+          <li><div class="logo"><img src="assets/site/logos/nu.svg" alt="Nazarbayev University" loading="lazy"></div><div><b>HCI Lab, Nazarbayev University</b><span>Research Assistant with Prof. Minho Lee, Astana</span></div><time>Sep 2025–present</time></li>
+          <li><div class="logo"><img src="assets/site/logos/issai-transparent.png" alt="ISSAI" loading="lazy"></div><div><b>ISSAI</b><span>Research Intern with Prof. H. Atakan Varol, Astana</span></div><time>Jun–Aug 2025</time></li>
+          <li><div class="logo"><img src="assets/site/logos/kazpetrodrilling-transparent.png" alt="Kazpetrodrilling" loading="lazy"></div><div><b>JSC Kazpetrodrilling</b><span>Data Science Intern, Almaty. Reports ran 15% faster and data loaded 10% faster.</span></div><time>Jul–Aug 2024</time></li>
+        </ul>
+    </div>
+  </div>
+  <div class="block">
+        <h3>Education</h3>
+        <ul class="facts edu">
+          <li><b>Nazarbayev University</b><span>BSc Computer Science, Class of 2027</span></li>
+          <li><b>3.47 / 4.00</b><span>Cumulative GPA</span></li>
+          <li><b>Top 9%</b><span>In a cohort of 265 students</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>Training and awards</h3>
+        <ul class="facts">
+          <li><b>HPAIR Harvard Conference</b><span>Delegate, 2026. <a href="assets/site/hpair-certificate.jpg" data-doc="HPAIR certificate">Certificate</a></span></li>
+          <li><b>ICAgile Certified Professional</b><span>2026</span></li>
+          <li><b>Outpeer Data Science program</b><span>Six months on a $2,000 merit scholarship, 2024</span></li>
+        </ul>
+  </div>
+</section>
+
+<section id="life" class="wrap">
+  <h2>Community and photos</h2>
+  <div class="gallery">
+    <div class="row">
+      <figure style="--r:4/3;--p:50% 60%"><button class="zoom"><img src="assets/site/gdg-team.jpg" width="1280" height="909" loading="lazy" alt="About thirty students standing under the flag of Kazakhstan in a university lobby"></button><figcaption>Google Developer Group at Nazarbayev University. I was president in 2024–2025 and led a team of 50.</figcaption></figure>
+      <figure style="--r:4/3"><button class="zoom"><img src="assets/site/mentoring.jpg" width="1280" height="960" loading="lazy" alt="Aiganym and seven students around a café table"></button><figcaption>With the first-year students I mentored. I was named Best Mentor in 2025. <a href="assets/site/mentor-certificate.jpg" data-doc="Best Mentor certificate">Certificate</a></figcaption></figure>
+      <figure class="tall" style="--r:3/4"><button class="zoom"><img src="assets/site/mbzuai-arrival.jpg" width="960" height="1280" loading="lazy" alt="Aiganym in a black dress outside the MBZUAI building"></button><figcaption>MBZUAI in Abu Dhabi, where I attended the 2026 Winter School.</figcaption></figure>
+    </div>
+    <div class="row">
+      <figure class="tall" style="--r:3/4"><button class="zoom"><img src="assets/site/ieee-dg.jpg" width="960" height="1280" loading="lazy" alt="Aiganym holding a conference badge in front of the IEEE DG 2026 screen"></button><figcaption>IEEE DG 2026 at Astana IT University.</figcaption></figure>
+      <figure style="--r:4/3;--p:50% 22%"><button class="zoom"><img src="assets/site/mbzuai-badges.jpg" width="830" height="880" loading="lazy" alt="Aiganym picking up a name badge from a table at the Winter School"></button><figcaption>Picking up my badge at the Winter School. The reported acceptance rate was 2.4%.</figcaption></figure>
+      <figure style="--r:4/3"><button class="zoom"><img src="assets/site/gdg-starthack.jpg" width="1280" height="960" loading="lazy" alt="Students holding certificates and tote bags at the StartHack closing ceremony"></button><figcaption>StartHack closing ceremony. Our GDG events reached more than 1,000 people.</figcaption></figure>
+    </div>
+  </div>
+  <div class="more" id="more">
+    <div class="row">
+      <figure style="--r:4/3;--p:45% 50%"><button class="zoom"><img src="assets/site/gdg-stairs.jpg" width="1280" height="839" loading="lazy" alt="Thirteen members of the GDG team on a staircase"></button><figcaption>Part of the GDG team.</figcaption></figure>
+      <figure class="tall solo" style="--r:3/4;--p:50% 62%"><button class="zoom"><img src="assets/site/ieee-session.jpg" width="960" height="1280" loading="lazy" alt="Nine speakers standing in front of a screen in a classroom"></button><figcaption>Our session at IEEE DG.</figcaption></figure>
+      <figure style="--r:3/2"><button class="zoom"><img src="assets/site/issai-program.jpg" width="1280" height="847" loading="lazy" alt="Participants of the ISSAI Summer Research Program 2025 on stage with certificates"></button><figcaption>ISSAI Summer Research Program, 2025.</figcaption></figure>
+    </div>
+  </div>
+  <button class="btn" id="toggle" aria-controls="more" aria-expanded="false" hidden>View more</button>
+  <div class="notes">
+    <p>I was selected as a Global UGRAD finalist, but the programme was cancelled before my planned exchange. <a href="assets/site/ugrad-letter.jpg" data-doc="Global UGRAD letter">Selection letter</a></p>
+    <p>In 2023 I volunteered with the Children Development Foundation. We raised $1,500 for warm winter clothing for children.</p>
+  </div>
+</section>
+
+<section id="publications" class="wrap">
+  <h2>Publications</h2>
+  <ul class="pubs">
+    <li>
+      <div><b>Conference paper</b><p class="soft">Accepted for publication</p></div>
+      <div><p>Shomanov, A., Kassymbayeva, A., &amp; Satbay, A. BI-RADS-Aware Token-Level Gated Fusion for Mammography Report Generation. <i>2026 IEEE 3rd International Student Conference on Digital Generation</i>, Astana, Kazakhstan, October 21–23, 2026.</p></div>
+    </li>
+    <li>
+      <div><b>Review paper</b><p class="soft">Submitted for publication</p></div>
+      <div><p>Feature Representation and Analysis of Mammographic Images for Breast Cancer Detection.</p></div>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Feel free to get in touch about research, projects, or collaboration.</p>
+  <div class="links"><a href="mailto:aiganymkass@gmail.com">aiganymkass@gmail.com</a><a href="https://www.linkedin.com/in/aiganymkassymbayeva/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+
+<dialog id="box" aria-label="Enlarged image"><div class="bar"><p id="cap"></p><button class="btn" id="close">Close</button></div><div class="stage" tabindex="-1"><img alt=""></div></dialog>
+
+<script>
+{
+  const box=document.getElementById('box'),stage=box.querySelector('.stage'),big=stage.querySelector('img'),cap=document.getElementById('cap');
+  const show=(src,alt,text,wide)=>{big.src=src;big.alt=alt;cap.textContent=text;stage.classList.toggle('wide',!!wide);box.showModal();document.body.style.overflow='hidden';stage.scrollTo(0,0)};
+  document.querySelectorAll('.zoom').forEach(b=>{
+    const i=b.querySelector('img'),fc=b.parentElement.querySelector('figcaption');
+    b.setAttribute('aria-label','Enlarge: '+i.alt);
+    b.addEventListener('click',()=>show(i.src,i.alt,b.dataset.cap||(fc?fc.firstChild.textContent.trim():''),'wide' in b.dataset));
+  });
+  document.querySelectorAll('[data-doc]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();show(a.href,a.dataset.doc,a.dataset.doc)}));
+  document.getElementById('close').addEventListener('click',()=>box.close());
+  stage.addEventListener('click',e=>{if(e.target===stage)box.close()});
+  box.addEventListener('close',()=>{document.body.style.overflow=''});
+  const more=document.getElementById('more'),t=document.getElementById('toggle');
+  more.hidden=true;t.hidden=false;
+  t.addEventListener('click',()=>{more.hidden=!more.hidden;t.textContent=more.hidden?'View more':'View fewer';t.setAttribute('aria-expanded',String(!more.hidden))});
+}
+</script>
+</body>
+</html>
