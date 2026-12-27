@@ -255,10 +255,6 @@ dialog[open]{display:flex;flex-direction:column}
       <h3>Mammography Report Generation</h3>
       <p class="role">Research Assistant · HCI Lab, Nazarbayev University</p>
       <p class="desc">I develop vision–language models that generate reports from mammography images. My work includes preparing the data and incorporating BI-RADS classification into report generation. I presented our paper at IEEE DG 2026, where it was accepted for publication.</p>
-      <details><summary>Method and results</summary>
-        <p>A separate ResNet-101 classifier predicts the BI-RADS category from the image. The model uses that prediction only at the point where the report states the category, so the rest of the text is unaffected.</p>
-        <p>On the public DMID dataset, BI-RADS accuracy rose from 45.6% to 48.6% compared with the R2Gen baseline, and BLEU-4 from 0.469 to 0.485. The dataset is small, and we did not test statistical significance.</p>
-      </details>
     </div>
     <figure>
       <button class="zoom" data-wide data-cap="Model architecture, Figure 1 of the paper"><img class="diagram" src="assets/site/architecture.png" width="2440" height="1490" alt="Architecture diagram. A mammogram goes to a visual extractor and transformer encoder, which feed a report decoder. A second branch extracts a BI-RADS feature vector and fuses it with the decoder's hidden state before the output."></button>
